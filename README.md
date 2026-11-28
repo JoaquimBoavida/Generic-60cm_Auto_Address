@@ -14,7 +14,7 @@ serpentina (cabos 1:1 `OUTPUT` → `INPUT`) com RS485 e auto-endereçamento pelo
 
 ## Versão de teste — `Teste/`
 `Teste/firmware/Digito_Teste_F103C8.hex`: igual à versão normal, mas arranca sempre no teste dos
-dígitos sem jumpers (0..9 com o ponto, 1 s cada, com brilho 200 e depois 25, sempre a alternar). No ciclo a 200 o "8." fica 5 s a 255 (sem PWM), para medir o consumo.
+dígitos sem jumpers (0..9 com o ponto, 1 s cada, com brilho 200 e depois 25, sempre a alternar). No ciclo a 200 o "8." fica 60 s a 255 (sem PWM), para medir o consumo e a temperatura dos drivers.
 Com MODE1 + MODE2 faz o teste das 64 saídas. Não responde ao RS485. Código em `Teste/Digito_Teste/`.
 
 ## Diagnóstico mínimo — `Teste/firmware/Pisca_F103C8.hex`
