@@ -24,7 +24,7 @@ O endereço e o brilho gravados ficam na última página da flash e só se apaga
 
 ## Compilação
 Arduino IDE, core "STM32 MCU based boards" (STMicroelectronics):
-Generic STM32F1 → BluePill F103C8, U(S)ART "Enabled (no generic 'Serial')", Optimize -Os.
+Generic STM32F1 → Generic F103C8Tx, U(S)ART "Enabled (no generic 'Serial')", Optimize -Os.
 Compilado com o core 3.0.0: ~20 KB (30 % da flash).
 
 ## Jumpers (lidos no arranque)

@@ -22,11 +22,14 @@
  *    MODE1 + MODE2        -> teste das 64 saidas, uma de cada vez (nunca sai)
  *    MODE2 sozinho        -> reservado (funcionamento normal)
  *
- *  LED de estado: pisca devagar = com endereco, depressa = sem endereco.
+ *  LED de estado: 3 piscadelas ao ligar. Nos testes pisca a 1 Hz com o cristal
+ *  e a 4 Hz sem ele (HSI). Em funcionamento: devagar = com endereco, depressa =
+ *  sem endereco.
  *
  *  Arduino IDE  (core "STM32 MCU based boards" 2.x/3.x, STMicroelectronics)
  *    Board          : Generic STM32F1 series
- *    Board part nr  : BluePill F103C8
+ *    Board part nr  : Generic F103C8Tx  (a placa nao e' uma BluePill; o relogio
+ *                     e' configurado aqui, por isso qualquer variante F103C8 serve)
  *    U(S)ART support: Enabled (no generic 'Serial')
  *    Optimize       : Smallest (-Os default)
  ******************************************************************************/
@@ -60,6 +63,55 @@ Uart RS(PA10, PA9);                  /* core 3.x */
 #else
 HardwareSerial RS(PA10, PA9);        /* core 2.x */
 #endif
+
+/* ===========================================================================
+ *  RELOGIO: cristal de 8 MHz x 9 = 72 MHz. Se o cristal nao arrancar, HSI/2 x 16
+ *  = 64 MHz (o da variante BluePill parava no Error_Handler e o da Generic usa
+ *  sempre o HSI). O UART e o TIM1 usam o relogio real, por isso o RS485
+ *  e o PWM funcionam nos dois casos.
+ * ========================================================================= */
+static bool relogioHSE;              /* false = sem cristal, a trabalhar com o HSI */
+
+extern "C" void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef osc = {};
+  RCC_ClkInitTypeDef clk = {};
+
+  osc.OscillatorType      = RCC_OSCILLATORTYPE_HSE | RCC_OSCILLATORTYPE_HSI;
+  osc.HSEState            = RCC_HSE_ON;
+  osc.HSEPredivValue      = RCC_HSE_PREDIV_DIV1;
+  osc.HSIState            = RCC_HSI_ON;
+  osc.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  osc.PLL.PLLState        = RCC_PLL_ON;
+  osc.PLL.PLLSource       = RCC_PLLSOURCE_HSE;
+  osc.PLL.PLLMUL          = RCC_PLL_MUL9;
+  relogioHSE = HAL_RCC_OscConfig(&osc) == HAL_OK;
+  if (!relogioHSE) {
+    osc.HSEState      = RCC_HSE_OFF;
+    osc.PLL.PLLSource = RCC_PLLSOURCE_HSI_DIV2;
+    osc.PLL.PLLMUL    = RCC_PLL_MUL16;
+    if (HAL_RCC_OscConfig(&osc) != HAL_OK) Error_Handler();
+  }
+
+  clk.ClockType      = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  clk.SYSCLKSource   = RCC_SYSCLKSOURCE_PLLCLK;
+  clk.AHBCLKDivider  = RCC_SYSCLK_DIV1;
+  clk.APB1CLKDivider = RCC_HCLK_DIV2;
+  clk.APB2CLKDivider = RCC_HCLK_DIV1;
+  if (HAL_RCC_ClockConfig(&clk, FLASH_LATENCY_2) != HAL_OK) Error_Handler();
+}
+
+/* LED de estado a piscar durante ms: devagar (1 Hz) com o cristal, depressa
+ * (4 Hz) sem ele. */
+static void esperaLed(uint32_t ms)
+{
+  static uint32_t tLed = 0;
+  const uint32_t meio = relogioHSE ? 500UL : 125UL;
+  for (const uint32_t t0 = millis(); millis() - t0 < ms; ) {
+    if (millis() - tLed >= meio) { tLed = millis(); digitalWrite(PIN_LED, !digitalRead(PIN_LED)); }
+    IWatchdog.reload();
+  }
+}
 
 /* ===========================================================================
  *  DADOS PERSISTENTES (emulacao de EEPROM na ultima pagina da flash)
@@ -229,9 +281,7 @@ static void testeDigitos(void)
   for (;;) {
     for (char c = '0'; c <= '9'; c++) {
       mostrarGlifo(glifo(c) | SEG_DP);
-      digitalWrite(PIN_LED, !digitalRead(PIN_LED));
-      delay(1000);
-      IWatchdog.reload();
+      esperaLed(1000);
     }
   }
 }
@@ -247,9 +297,7 @@ static void testeSaidas(void)
       uint16_t r[NREG] = { 0, 0, 0, 0 };
       r[i / 16] = (uint16_t)(1u << (i % 16));
       enviarRegistos(r);
-      digitalWrite(PIN_LED, !digitalRead(PIN_LED));
-      delay(500);
-      IWatchdog.reload();
+      esperaLed(500);
     }
   }
 }
@@ -275,7 +323,11 @@ void setup(void)
   pinMode(PIN_SELIN, INPUT_PULLUP);
   pinMode(PIN_MODE1, INPUT_PULLUP);
   pinMode(PIN_MODE2, INPUT_PULLUP);
-  pinMode(PIN_LED, OUTPUT);    digitalWrite(PIN_LED, HIGH);
+  pinMode(PIN_LED, OUTPUT);
+  for (uint8_t i = 0; i < 3; i++) {                 /* 3 piscadelas: o STM32 arrancou */
+    digitalWrite(PIN_LED, HIGH); delay(100);
+    digitalWrite(PIN_LED, LOW);  delay(100);
+  }
 
   mostrarGlifo(0);
 
@@ -301,7 +353,7 @@ void setup(void)
   /* Teste de segmentos e depois "8" (ou "-" sem endereco) ate' chegar uma trama. */
   teste = 1;
   atualizar();
-  delay(LAMP_MS);
+  esperaLed(LAMP_MS);
   teste = 0;
   glifoAtual = endereco ? glifo('8') : glifo('-');
   atualizar();
