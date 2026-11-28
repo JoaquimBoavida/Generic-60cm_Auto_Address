@@ -25,6 +25,8 @@ acende/apaga o dígito todo pelo /OE (PA8), depois de enviar 64 bits a 1. Códig
 `firmware/Digito_STM32_F103C8.hex` (ou o `.bin` no endereço `0x08000000`) com um ST-Link no
 conector PROG (VCC, GND, SWDIO, SWCLK) e o STM32CubeProgrammer: Connect → Open file → Download.
 O endereço e o brilho gravados ficam na última página da flash e só se apagam com "Full chip erase".
+**Depois de gravar, o STM32 fica parado pelo ST-Link** (o PROG não tem NRST): marcar "Run after
+programming" no STM32CubeProgrammer, ou desligar o ST-Link e desligar/ligar a alimentação.
 
 ## Compilação
 Arduino IDE, core "STM32 MCU based boards" (STMicroelectronics):

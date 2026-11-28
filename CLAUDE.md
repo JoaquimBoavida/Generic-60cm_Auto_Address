@@ -11,6 +11,7 @@ Dígitos de 60 cm para preços de combustível (não é o painel de acidentes da
 - PA9/PA10 USART1 RS485, PB1 DE+/RE (pull-down 10k, sempre LOW: só recebe), PB3 CLK, PB4 LE, PB5 SDI, PA8 /OE (TIM1_CH1, PWM2), PB6 SELIN (LOW = anterior activo), PB7 SELOUT (HIGH = activo), PB9 MODE1, PB8 MODE2, PB13 LED.
 - Cadeia SDI → cima U1 → cima U2 → baixo U1 → baixo U2 (64 bits, o primeiro bit enviado acaba no OUT15 do último). Placa de baixo rodada 180°: A→d, B→e, F→c. Assume-se B = cima à direita (confirmar com MODE1+MODE2).
 - SCT2024 com VDD 3,3 V vindo do controlador. Cadeias de 7 LEDs brancos nos 24 V têm pouca folga (~2,3 V).
+- O PROG (VCC, GND, SWDIO, SWCLK) não tem NRST: depois de gravar o STM32 fica parado até desligar/ligar (ou "Run after programming"). Testado na placa em 2026-11-28: o firmware corre.
 - PB3/PB4 são do JTAG: `__HAL_AFIO_REMAP_SWJ_NOJTAG()` no arranque.
 
 ## Firmware
