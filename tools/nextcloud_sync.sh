@@ -7,8 +7,11 @@ set -e
 B="https://cloud.multidigital.com/remote.php/webdav/Multidigital/Trabalho_JB/Bombas/Firmware_STM32/60CM"
 cd "$(dirname "$0")/.."
 git ls-files | grep -v '^\.gitignore$' | while read -r f; do
-  d=$(dirname "$f")
-  [ "$d" = "." ] || curl -sS -o /dev/null -X MKCOL "$B/$d"
+  d=$(dirname "$f"); p=""
+  [ "$d" = "." ] || for parte in $(echo "$d" | tr '/' ' '); do   # pastas intermedias tambem
+    p="${p:+$p/}$parte"
+    curl -sS -o /dev/null -X MKCOL "$B/$p"
+  done
   c=$(curl -sS -o /dev/null -w "%{http_code}" -T "$f" "$B/$f")
   case "$c" in 201|204) echo "ok  $f" ;; *) echo "ERRO $c $f"; exit 1 ;; esac
 done
