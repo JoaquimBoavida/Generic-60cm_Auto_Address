@@ -18,6 +18,7 @@ Dígitos de 60 cm para preços de combustível (não é o painel de acidentes da
 - Endereçamento comandado pelo master: `r` (todos activam o SEL_OUT) e depois `a n`; só aceita o que tem o SEL_IN inactivo, lido no `#` da trama (no fim do `a` o anterior já largou o SEL_OUT).
 - Endereço e brilho na EEPROM emulada, gravados só com o barramento parado 300 ms (a escrita pára o CPU).
 - Core STM32 3.x: classe `Uart` (não `HardwareSerial(rx, tx)`).
+- PWM do brilho no /OE confirmado na placa (2026-11-28: 200 brilhante, 25 fraco, não está invertido).
 - `HardwareTimer::setCaptureCompare` usa `TICK_COMPARE_FORMAT` (não `TICK_FORMAT`, que é do `setOverflow`).
 - Binários em `firmware/` (core 3.0.0, pnum=GENERIC_F103C8TX, xserial=none, opt=osstd; o SystemClock_Config é do sketch: cristal 8 MHz → 72 MHz, sem cristal HSI 64 MHz). Compilado na nuvem com arduino-cli: o ctags do Debian gera mal os protótipos do `.ino`, por isso compilou-se uma cópia com o código num `main.cpp` (no Arduino IDE compila directamente).
 - `Teste/Digito_Teste/` é uma cópia do sketch (com `digito.h`) que arranca sempre no teste dos dígitos, alternando brilho 200 e 25. Ao mudar o firmware normal, actualizar também a cópia e o binário em `Teste/firmware/`.
