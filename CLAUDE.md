@@ -13,4 +13,6 @@ Dígitos de 60 cm para preços de combustível (não é o painel de acidentes da
 - Endereçamento comandado pelo master: `r` (todos activam o SEL_OUT) e depois `a n`; só aceita o que tem o SEL_IN inactivo, lido no `#` da trama (no fim do `a` o anterior já largou o SEL_OUT).
 - Endereço e brilho na EEPROM emulada, gravados só com o barramento parado 300 ms (a escrita pára o CPU).
 - Core STM32 3.x: classe `Uart` (não `HardwareSerial(rx, tx)`).
+- `HardwareTimer::setCaptureCompare` usa `TICK_COMPARE_FORMAT` (não `TICK_FORMAT`, que é do `setOverflow`).
+- Binários em `firmware/` (core 3.0.0, xserial=none, opt=osstd). Compilado na nuvem com arduino-cli: o ctags do Debian gera mal os protótipos do `.ino`, por isso compilou-se uma cópia com o código num `main.cpp` (no Arduino IDE compila directamente).
 - O master ainda não está feito.

@@ -153,7 +153,7 @@ static void mostrarGlifo(uint8_t g)
  * deixa-a sempre a LOW (brilho maximo); 0 apaga. */
 static void aplicarBrilho(uint8_t b)
 {
-  pwm->setCaptureCompare(1, b == 255 ? 256 : b, TICK_FORMAT);
+  pwm->setCaptureCompare(1, b == 255 ? 256 : b, TICK_COMPARE_FORMAT);
 }
 
 static void atualizar(void)
@@ -284,7 +284,7 @@ void setup(void)
   pwm->setPrescaleFactor(70);
   pwm->setOverflow(256, TICK_FORMAT);
   pwm->setMode(1, TIMER_OUTPUT_COMPARE_PWM2, PIN_OE);
-  pwm->setCaptureCompare(1, 0, TICK_FORMAT);
+  pwm->setCaptureCompare(1, 0, TICK_COMPARE_FORMAT);
   pwm->resume();
 
   loadPersist();

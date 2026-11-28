@@ -12,9 +12,15 @@ serpentina (cabos 1:1 `OUTPUT` → `INPUT`) com RS485 e auto-endereçamento pelo
   `g++ -std=c++11 -Wall -o test_digito tools/test_digito.cpp && ./test_digito`
 - `tools/digito_pc.py` — envia comandos por um adaptador USB-RS485 (sem master).
 
+## Gravar (PC de campo)
+`firmware/Digito_STM32_F103C8.hex` (ou o `.bin` no endereço `0x08000000`) com um ST-Link no
+conector PROG (VCC, GND, SWDIO, SWCLK) e o STM32CubeProgrammer: Connect → Open file → Download.
+O endereço e o brilho gravados ficam na última página da flash e só se apagam com "Full chip erase".
+
 ## Compilação
 Arduino IDE, core "STM32 MCU based boards" (STMicroelectronics):
 Generic STM32F1 → BluePill F103C8, U(S)ART "Enabled (no generic 'Serial')", Optimize -Os.
+Compilado com o core 3.0.0: ~20 KB (30 % da flash).
 
 ## Jumpers (lidos no arranque)
 - MODE1: teste 0..9 com o ponto, 1 s cada.
