@@ -2,6 +2,10 @@
 
 Dígitos de 60 cm para preços de combustível (não é o painel de acidentes da Indaqua).
 
+## Onde se trabalha
+- Pasta de trabalho do utilizador (Windows, Nextcloud): `C:\Users\Joaquim Boavida\Nextcloud\Multidigital\Trabalho_JB\Bombas\Firmware_STM32\60CM` = `Multidigital/Trabalho_JB/Bombas/Firmware_STM32/60CM` em cloud.multidigital.com.
+- O git (GitHub) continua a ser a origem; depois de cada alteração (código ou `firmware/`), fazer commit e `sh tools/nextcloud_sync.sh` para actualizar essa pasta.
+
 ## Hardware
 - Controlador (PCB próprio, pads castelados): STM32F103C8 + SP3485 + EL357NB (SEL_IN) + transístor (SEL_OUT) + AP63203 (24 V → 3,3 V).
 - PA9/PA10 USART1 RS485, PB1 DE+/RE (pull-down 10k, sempre LOW: só recebe), PB3 CLK, PB4 LE, PB5 SDI, PA8 /OE (TIM1_CH1, PWM2), PB6 SELIN (LOW = anterior activo), PB7 SELOUT (HIGH = activo), PB9 MODE1, PB8 MODE2, PB13 LED.
