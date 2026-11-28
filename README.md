@@ -17,6 +17,10 @@ serpentina (cabos 1:1 `OUTPUT` → `INPUT`) com RS485 e auto-endereçamento pelo
 dígitos sem jumpers (0..9 com o ponto, 1 s cada, com brilho 200 e depois a metade, sempre a alternar).
 Com MODE1 + MODE2 faz o teste das 64 saídas. Não responde ao RS485. Código em `Teste/Digito_Teste/`.
 
+## Diagnóstico mínimo — `Teste/firmware/Pisca_F103C8.hex`
+Sem cristal (HSI), sem PWM, sem watchdog: a 1 Hz pisca o LED1 (PB13), liga/desliga o Q1 (PB7) e
+acende/apaga o dígito todo pelo /OE (PA8), depois de enviar 64 bits a 1. Código em `Teste/Pisca/`.
+
 ## Gravar (PC de campo)
 `firmware/Digito_STM32_F103C8.hex` (ou o `.bin` no endereço `0x08000000`) com um ST-Link no
 conector PROG (VCC, GND, SWDIO, SWCLK) e o STM32CubeProgrammer: Connect → Open file → Download.
