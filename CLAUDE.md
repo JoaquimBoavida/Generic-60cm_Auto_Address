@@ -19,4 +19,5 @@ Dígitos de 60 cm para preços de combustível (não é o painel de acidentes da
 - Core STM32 3.x: classe `Uart` (não `HardwareSerial(rx, tx)`).
 - `HardwareTimer::setCaptureCompare` usa `TICK_COMPARE_FORMAT` (não `TICK_FORMAT`, que é do `setOverflow`).
 - Binários em `firmware/` (core 3.0.0, xserial=none, opt=osstd). Compilado na nuvem com arduino-cli: o ctags do Debian gera mal os protótipos do `.ino`, por isso compilou-se uma cópia com o código num `main.cpp` (no Arduino IDE compila directamente).
+- `Teste/Digito_Teste/` é uma cópia do sketch (com `digito.h`) que arranca sempre no teste dos dígitos, alternando brilho 200 e 100. Ao mudar o firmware normal, actualizar também a cópia e o binário em `Teste/firmware/`.
 - O master ainda não está feito.
