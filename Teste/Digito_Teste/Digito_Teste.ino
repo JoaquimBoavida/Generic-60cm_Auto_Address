@@ -4,6 +4,7 @@
  *  >>> VERSAO DE TESTE (copia de ../../Digito_STM32/Digito_STM32.ino) <<<
  *  Arranca sempre no teste dos digitos, sem jumpers: 0..9 com o ponto, 1 s cada,
  *  com o brilho maximo (200) e depois com o minimo (25), sempre a alternar.
+ *  No ciclo do maximo o "8." fica 5 s, para medir o consumo do digito todo.
  *  Com MODE1 + MODE2 faz o teste das 64 saidas, como a versao normal.
  *  Nao responde ao RS485.
  *
@@ -61,6 +62,7 @@
 #define BRILHO_INICIAL 200           /* sem brilho gravado */
 #define BRILHO_TESTE   200
 #define BRILHO_MINIMO  25
+#define OITO_MS        5000UL        /* "8." no brilho maximo: medir o consumo */
 #define LAMP_MS        1000UL        /* "8." ao ligar */
 #define GRAVA_IDLE_MS  300UL         /* grava na flash so' com o barramento parado */
 
@@ -289,7 +291,7 @@ static void testeDigitos(void)
       aplicarBrilho(brilho);
       for (char c = '0'; c <= '9'; c++) {
         mostrarGlifo(glifo(c) | SEG_DP);
-        esperaLed(1000);
+        esperaLed(k == 0 && c == '8' ? OITO_MS : 1000);
       }
     }
   }
